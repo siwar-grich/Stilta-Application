@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Siwar GRICH</title>
+<meta name="description" content="Siwar GRICH: background, the INFINITT Healthcare campaign, what comes next, and documents to download.">
+<script>document.documentElement.className = "js";</script>
+<style>
+/* Montserrat, SIL Open Font License 1.1 (assets/fonts/Montserrat-OFL.txt) */
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("assets/fonts/montserrat-latin-300-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/montserrat-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/montserrat-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/montserrat-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/montserrat-latin-700-normal.woff2") format("woff2");
+}
+
+/* =========================================================
+   Colours: one accent. Light and dark.
+   ========================================================= */
+:root {
+  --bg: #fbfaf7;
+  --paper: #ffffff;
+  --ink: #16181b;
+  --muted: #5d6168;
+  --faint: #63676e;
+  --rule: #dcdad4;
+  --accent: #8c1d18;          /* the one accent colour */
+  --accent-soft: #f3e7e5;
+  --fill-bg: #fff4c2;         /* [TO FILL] placeholders */
+  --fill-ink: #6a5300;
+  /* Gotham where it is installed on the visitor's computer, Montserrat (bundled, free) everywhere else */
+  --serif: "Gotham", "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --sans: "Gotham", "Montserrat", "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+p, li, figcaption, dd { text-wrap: pretty; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+a { color: var(--accent); }
+
+.wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* =========================================================
+   Top navigation (persistent)
+   ========================================================= */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+}
+
+.topbar .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 64px;
+}
+
+.mainnav ul {
+  display: flex;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (min-width: 821px) {
+  /* line the first menu item up with the page text */
+  .mainnav { margin-left: -12px; }
+}
+
+.mainnav a .short { display: none; }
+
+.mainnav a {
+  display: block;
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 8px 12px;
+  border-bottom: 2px solid transparent;
+}
+
+.mainnav a:hover { color: var(--ink); }
+
+.mainnav a[aria-current="page"] {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+.mainnav a:focus-visible,
+.rolenav a:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   Views: exactly one visible at a time (when JS is on)
+   ========================================================= */
+.view {
+  padding: 30px 0 22px;
+  border-bottom: 1px solid var(--rule);   /* separates stacked sections without JS */
+}
+
+.js .view { display: none; border-bottom: 0; }
+.js .view.active { display: block; animation: fade 220ms ease; }
+
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .view.active { animation: none; }
+  .js .role, .js .role.active, .rolenav a { transition: none; }
+}
+
+/* Every view gets the same header: number, title, standfirst */
+.vhead {
+  border-top: 3px solid var(--ink);
+  padding-top: 14px;
+  margin-bottom: 26px;
+}
+
+.vnum {
+  font-family: var(--sans);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.vtitle {
+  font-size: 34px;
+  line-height: 1.15;
+  font-weight: 700;
+  margin: 6px 0 10px;
+  letter-spacing: -0.01em;
+}
+
+.standfirst {
+  font-size: 18px;
+  color: var(--muted);
+  margin: 0;
+  max-width: 720px;
+}
+
+h3 {
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+  font-weight: 600;
+  margin: 0 0 14px;
+}
+
+.tofill {
+  display: inline;
+  background: var(--fill-bg);
+  color: var(--fill-ink);
+  font-family: var(--sans);
+  font-size: 0.82em;
+  padding: 2px 6px;
+  border: 1px dashed currentColor;
+  border-radius: 3px;
+}
+
+.tofill.block {
+  display: block;
+  padding: 18px 20px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   01 Home
+   ========================================================= */
+.home-kicker {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+}
+
+.home-name {
+  font-size: 52px;
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 8px 0 14px;
+}
+
+.home-intro {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 600px);
+  grid-template-areas: "photo text";
+  column-gap: 28px;
+  align-items: center;
+  margin: 0 0 24px;
+}
+.home-intro .home-text { grid-area: text; }
+.home-intro .home-photo { grid-area: photo; margin: 0; }
+.home-intro .prepared { margin-bottom: 0; }
+
+.campaign-intro { margin: 0 0 22px; }
+
+.home-purpose {
+  max-width: 640px;
+  margin: 0 0 20px;
+}
+
+.prepared {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 20px;
+}
+
+.prepared-label {
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+  font-weight: 600;
+}
+
+.prepared-logo { display: block; width: 145px; height: 44px; }
+
+.home-photo {
+  display: block;
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 2px;
+  margin: 0 0 22px;
+  background: var(--rule);
+}
+
+/* Home on laptops and larger: a centred cover page, balanced on the screen.
+   --chrome is the height of the menu bar plus the footer (set by the script). */
+@media (min-width: 821px) {
+  .js #home.active {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100vh - var(--chrome, 120px));
+    min-height: calc(100svh - var(--chrome, 120px));
+    text-align: center;
+  }
+  #home .vhead { border-top: 0; padding-top: 0; }
+  #home .home-intro { justify-content: center; text-align: left; }
+  #home .actions { justify-content: center; }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 15px;
+  text-decoration: none;
+  padding: 12px 20px;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  color: var(--ink);
+  background: transparent;
+}
+
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btn .meta { opacity: 0.7; margin-left: 6px; }
+
+/* =========================================================
+   02 Background: sub-navigation + one role at a time
+   ========================================================= */
+.bg-grid {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.rolenav ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.rolenav a {
+  display: block;
+  padding: 9px 12px 9px 14px;
+  border-bottom: 1px solid var(--rule);
+  border-left: 3px solid transparent;
+  text-decoration: none;
+  color: var(--ink);
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+.rolenav a:hover { background: var(--paper); }
+
+.rolenav a[aria-current="true"] {
+  border-left-color: var(--accent);
+  background: var(--paper);
+}
+
+.rn-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+@media (min-width: 821px) { .rn-top span { white-space: nowrap; } }
+
+
+.rn-sub {
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  margin-top: 2px;
+}
+
+.rn-sub b { color: var(--ink); font-weight: 600; letter-spacing: 0.08em; }
+
+/* thin timeline under each role: shows overlaps honestly */
+.track {
+  position: relative;
+  height: 4px;
+  background: var(--rule);
+  margin-top: 8px;
+  border-radius: 2px;
+}
+
+.track span {
+  position: absolute;
+  top: 0;
+  height: 4px;
+  background: var(--ink);
+  border-radius: 2px;
+}
+
+.track span.open { background: var(--accent); }
+
+.track-scale {
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--faint);
+  margin-top: 8px;
+  padding: 0 12px 0 17px;
+}
+
+.track-scale div { position: relative; height: 14px; }
+.track-scale span { position: absolute; top: 0; }
+
+.role {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 24px 30px 24px;
+}
+
+/* All roles sit in the same grid cell: the box keeps one height (the tallest role).
+   The outgoing role fades out first, then the new one fades in, so texts never overlap. */
+.js .roles { display: grid; }
+.js .role {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 110ms ease-in, visibility 0s linear 110ms;
+}
+.js .role.active {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 200ms ease-out 110ms, visibility 0s linear 110ms;
+}
+
+.role + .role { margin-top: 24px; }
+.js .role + .role { margin-top: 0; }
+
+/* identical header row for all six roles */
+.rhead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 24px;
+  align-items: end;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.rfunc {
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 700;
+  margin: 4px 0 6px;
+}
+
+.remployer { font-size: 16px; color: var(--muted); }
+
+.rcity {
+  font-family: var(--sans);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-align: right;
+  line-height: 1.1;
+}
+
+.rcity small {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--faint);
+  font-weight: 400;
+  margin-top: 4px;
+}
+
+.rdates {
+  grid-column: 1 / -1;
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.rdates .sep { color: var(--faint); margin: 0 8px; }
+
+.took {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.took li {
+  position: relative;
+  padding: 7px 0 7px 28px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 16px;
+}
+
+.took li:last-child { border-bottom: 0; }
+
+.took li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 18px;
+  width: 10px;
+  height: 2px;
+  background: var(--accent);
+}
+
+/* =========================================================
+   03 Campaign: the most visual weight
+   ========================================================= */
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border-top: 1px solid var(--ink);
+  border-left: 1px solid var(--rule);
+  margin-bottom: 26px;
+}
+
+.facts div {
+  padding: 9px 14px;
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.facts dt {
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+  font-weight: 600;
+}
+
+.facts dd { margin: 4px 0 0; font-size: 15px; font-weight: 600; line-height: 1.3; }
+.facts .ticker { display: block; margin-top: 3px; font-family: var(--sans); font-size: 14px; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.viewer {
+  margin: 0 0 22px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+}
+
+.viewer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.viewer-top strong { font-size: 15px; font-weight: 600; }
+
+.vsub {
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--muted);
+  margin-left: 10px;
+}
+
+.stage {
+  position: relative;
+  background: #ffffff;   /* slides are designed on white */
+  aspect-ratio: 16 / 9;
+  max-height: calc(100vh - 190px);
+  width: 100%;
+  touch-action: pan-y;
+  cursor: pointer;
+}
+
+.stage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.controls[hidden] { display: none; }
+
+.count {
+  white-space: nowrap;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.vbtn {
+  white-space: nowrap;
+  font-family: var(--sans);
+  font-size: 14px;
+  padding: 8px 14px;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+a.vbtn { text-decoration: none; display: inline-block; line-height: normal; }
+.vbtn .dl-short { display: none; }
+@media (max-width: 480px) { .vbtn .dl-long { display: none; } .vbtn .dl-short { display: inline; } }
+.vbtn:hover { background: var(--accent-soft); }
+.vbtn:disabled { opacity: 0.35; cursor: default; }
+.vbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.allslides img { display: block; width: 100%; height: auto; border-top: 1px solid var(--rule); }
+
+/* full screen: black background, slide as large as possible */
+.viewer:fullscreen {
+  display: flex;
+  flex-direction: column;
+  background: #000;
+  border: 0;
+}
+.viewer:fullscreen .viewer-top { background: #111; color: #eee; border-color: #333; }
+.viewer:fullscreen .vbtn { color: #eee; border-color: #888; }
+.viewer:fullscreen .vsub, .viewer:fullscreen .count { color: #bbb; }
+.viewer:fullscreen .stage { flex: 1; aspect-ratio: auto; max-height: none; background: #000; }
+
+.why {
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  padding: 16px 20px;
+}
+
+.why ol { margin: 0; padding-left: 22px; }
+.why li { margin-bottom: 6px; font-size: 16px; }
+.why li:last-child { margin-bottom: 0; }
+
+/* =========================================================
+   04 My career aspirations
+   ========================================================= */
+.plan {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: plan;
+}
+
+.plan li {
+  display: block;
+  padding: 18px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.plan li:last-child { border-bottom: 1px solid var(--rule); }
+
+/* Beyond the resume: books and hobbies */
+.books-intro { max-width: 640px; margin: 0 0 8px; }
+.subhead { font-size: 24px; line-height: 1.2; font-weight: 700; margin: 30px 0 12px; }
+.photo-fig { margin: 0; max-width: 360px; }
+.photo-fig img { display: block; width: 100%; height: auto; border-radius: 2px; background: var(--rule); }
+.photo-fig figcaption { margin-top: 8px; font-family: var(--sans); font-size: 14px; color: var(--muted); }
+.books { list-style: none; margin: 0; padding: 0; }
+.books li { padding: 18px 0; border-top: 1px solid var(--rule); }
+.books li:last-child { border-bottom: 1px solid var(--rule); }
+.books .btitle { font-size: 19px; font-weight: 700; margin: 0 0 4px; }
+.books .hnote { margin: 0; color: var(--muted); }
+.books .bsub { font-weight: 400; }
+.books .bauthor { margin: 0; font-family: var(--sans); font-size: 14px; color: var(--muted); }
+
+.plan .pt { font-size: 19px; font-weight: 700; margin: 0 0 6px; }
+
+.plan .pp { margin: 0; color: var(--muted); font-size: 16px; }
+
+.plan .pmeta { margin: 0 0 10px; font-family: var(--sans); font-size: 14px; color: var(--muted); }
+
+.plan-logo {
+  display: block;
+  width: 153px;
+  height: 56px;
+  margin: 4px 0 12px;
+  padding: 4px 6px;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  box-sizing: content-box;
+}
+
+.plan .pp b {
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+  font-weight: 600;
+  margin-right: 8px;
+}
+
+/* =========================================================
+   05 Downloads
+   ========================================================= */
+.dl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+
+.dl th {
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+  font-weight: 600;
+  text-align: left;
+  padding: 0 12px 10px 0;
+  border-bottom: 1px solid var(--ink);
+}
+
+.dl td {
+  padding: 18px 12px 18px 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: middle;
+}
+
+.dl .t { font-weight: 700; font-size: 19px; }
+.dl .k { font-family: var(--sans); font-size: 14px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dl td:last-child { text-align: right; padding-right: 0; }
+
+.dl tr.missing td { color: var(--faint); }
+.dl tr.missing .t { color: var(--faint); }
+
+.na {
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--faint);
+  white-space: nowrap;
+}
+
+/* =========================================================
+   Footer (persistent)
+   ========================================================= */
+footer {
+  border-top: 1px solid var(--rule);
+  padding: 14px 0 16px;
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: center;
+}
+
+footer .fsep { margin: 0 10px; color: var(--faint); }
+footer .ci { white-space: nowrap; }
+footer .disclaimer { margin-left: auto; color: var(--muted); }
+
+/* =========================================================
+   Small screens: bottom bar, one column
+   ========================================================= */
+@media (max-width: 1060px) {
+  .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 820px) {
+  footer .fsep { display: none; }
+  footer .ci { display: block; }
+  .js .roles { display: block; }
+  .js .role { display: none; opacity: 1; visibility: visible; transition: none; }
+  .js .role.active { display: block; animation: fade 240ms ease; }
+
+  .wrap { padding: 0 20px; }
+
+  .topbar { border-bottom: 0; }
+  .topbar .wrap { height: 0; }
+
+  .mainnav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    background: var(--bg);
+    border-top: 1px solid var(--rule);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .mainnav ul { justify-content: space-around; gap: 0; }
+
+  .mainnav a {
+    font-size: 11px;
+    padding: 12px 2px 10px;
+    text-align: center;
+    border-bottom: 0;
+    border-top: 2px solid transparent;
+  }
+
+  .mainnav a .long { display: none; }
+  .mainnav a .short { display: inline; }
+  .mainnav a[aria-current="page"] { border-top-color: var(--accent); }
+
+  body { padding-bottom: 70px; }
+
+  .view { padding: 28px 0 36px; }
+  footer .disclaimer { margin-left: 0; flex-basis: 100%; }
+  .vtitle { font-size: 32px; }
+  .home-name { font-size: 40px; }
+  .home-photo { width: 150px; height: 150px; }
+  .home-intro { grid-template-columns: minmax(0, 1fr); grid-template-areas: "text" "photo"; row-gap: 20px; }
+
+  .bg-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vsub { display: none; }
+  .viewer-top { padding: 8px 10px; flex-wrap: wrap; }
+  .viewer-top .vcap { flex-basis: 100%; }
+  .controls { width: 100%; justify-content: space-between; }
+  .vbtn { padding: 6px 12px; }
+
+  .role { padding: 24px 20px 26px; }
+  .rhead { grid-template-columns: minmax(0, 1fr); }
+  .rcity { text-align: left; order: -1; }
+
+
+  .dl thead { display: none; }
+  .dl tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+  .dl td { border: 0; padding: 0; }
+  .dl td.k { grid-column: 1; }
+  .dl td:last-child { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+}
+
+@media (max-width: 400px) {
+  .home-name { font-size: 34px; }
+  .home-kicker { font-size: 14px; letter-spacing: 0.04em; }
+  .facts { grid-template-columns: minmax(0, 1fr); }
+  .btn { width: 100%; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .role.active { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ================= Persistent navigation ================= -->
+<header class="topbar">
+  <div class="wrap">
+    <nav class="mainnav" aria-label="Sections">
+      <ul>
+        <li><a href="#home" data-view="home">Home</a></li>
+        <li><a href="#background" data-view="background">Background</a></li>
+        <li><a href="#campaign" data-view="campaign">Campaign</a></li>
+        <li><a href="#next" data-view="next"><span class="long">My career aspirations</span><span class="short">Aspirations</span></a></li>
+        <li><a href="#downloads" data-view="downloads">Downloads</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= 01 HOME ================= -->
+  <section class="view" id="home" aria-labelledby="t-home">
+    <div class="vhead">
+      <div class="vnum home-kicker">Application to Stilta · Growth Associate role</div>
+      <h1 class="home-name" id="t-home">Siwar GRICH</h1>
+    </div>
+
+    <div class="home-intro">
+      <div class="home-text">
+        <p class="home-purpose">I built this website for Stilta. A resume felt like the wrong way to apply to a company that works differently.</p>
+
+        <div class="prepared">
+          <span class="prepared-label">Prepared for</span>
+          <img class="prepared-logo" src="assets/stilta-logo.png" alt="Stilta" width="145" height="44">
+        </div>
+      </div>
+
+      <img class="home-photo" src="assets/siwar-grich.jpg" alt="Siwar GRICH" width="160" height="160">
+    </div>
+
+    <div class="actions">
+      <a class="btn primary" href="#campaign">Read the INFINITT Healthcare campaign I'm working on</a>
+      <a class="btn" href="assets/Siwar_Grich_Resume.pdf" download>Download resume <span class="meta">PDF · 145 KB</span></a>
+    </div>
+  </section>
+
+  <!-- ================= 02 BACKGROUND ================= -->
+  <section class="view" id="background" aria-labelledby="t-background">
+    <div class="vhead">
+      <div class="vnum">Background</div>
+      <h1 class="sr-only" id="t-background">Background</h1>
+    </div>
+
+    <div class="bg-grid">
+      <nav class="rolenav" aria-label="Roles">
+        <ol>
+          <li><a href="#role-1" data-role="1">
+            <div class="rn-top"><span>Start-up · MedTech</span></div>
+            <div class="rn-sub"><b>SINGAPORE</b> · Oct 2026 – Jan 2027</div>
+            <div class="track" data-start="2026-10" data-end="2027-01"></div>
+          </a></li>
+          <li><a href="#role-2" data-role="2">
+            <div class="rn-top"><span>Activism campaign · Healthcare IT</span></div>
+            <div class="rn-sub"><b>SEOUL</b> · Jul 2026 – present · remote</div>
+            <div class="track" data-start="2026-07" data-end="present"></div>
+          </a></li>
+          <li><a href="#role-3" data-role="3">
+            <div class="rn-top"><span>Start-up · Technology</span></div>
+            <div class="rn-sub"><b>PARIS</b> · Mar 2024 – Oct 2026</div>
+            <div class="track" data-start="2024-03" data-end="2026-10"></div>
+          </a></li>
+          <li><a href="#role-4" data-role="4">
+            <div class="rn-top"><span>Investment Banking (M&amp;A)&nbsp;· Generalist</span></div>
+            <div class="rn-sub"><b>PARIS</b> · Mar 2023 – Sep 2023</div>
+            <div class="track" data-start="2023-03" data-end="2023-09"></div>
+          </a></li>
+          <li><a href="#role-5" data-role="5">
+            <div class="rn-top"><span>Private Equity · Generalist</span></div>
+            <div class="rn-sub"><b>LYON</b> · Sep 2022 – Feb 2023</div>
+            <div class="track" data-start="2022-09" data-end="2023-02"></div>
+          </a></li>
+          <li><a href="#role-6" data-role="6">
+            <div class="rn-top"><span>Leveraged Finance · Generalist</span></div>
+            <div class="rn-sub"><b>MARSEILLE</b> · Sep 2021 – Aug 2022</div>
+            <div class="track" data-start="2021-09" data-end="2022-08"></div>
+          </a></li>
+        </ol>
+        <div class="track-scale" aria-hidden="true"><div><span style="left:0%">2021</span><span style="left:14.286%">2022</span><span style="left:28.571%">2023</span><span style="left:42.857%">2024</span><span style="left:57.143%">2025</span><span style="left:71.429%">2026</span><span style="left:85.714%">2027</span></div></div>
+      </nav>
+
+      <div class="roles">
+
+        <article class="role" id="role-1">
+          <div class="rhead">
+            <div>
+              <h2 class="rfunc">Start-up · MedTech</h2>
+              <div class="remployer">Strategy &amp; Business Development Analyst (fixed-term contract)</div>
+            </div>
+            <div class="rcity">Singapore</div>
+            <div class="rdates">Fixed term<span class="sep">·</span>Oct 2026 – Jan 2027</div>
+          </div>
+          <h3>What I took from it</h3>
+          <ul class="took">
+            <li>Problem solving mindset: regulatory pathways, finding distributors, pricing strategy</li>
+            <li>Disruptive and entrepreneurial mindset</li>
+            <li>How to scale internationally, and how to raise capital</li>
+          </ul>
+        </article>
+
+        <article class="role" id="role-2">
+          <div class="rhead">
+            <div>
+              <h2 class="rfunc">Activism campaign · Healthcare IT</h2>
+              <div class="remployer">Activist Research Analyst</div>
+            </div>
+            <div class="rcity">Seoul</div>
+            <div class="rdates">Ongoing<span class="sep">·</span>Jul 2026 – present<span class="sep">·</span>Remote</div>
+          </div>
+          <h3>What I took from it</h3>
+          <ul class="took">
+            <li>Gained real knowledge of how corporate governance works</li>
+            <li>Understood the structural problems of the South Korean capital market</li>
+            <li>How to use law, media and analysis to increase shareholder value</li>
+            <li>How to flag accounting irregularities</li>
+          </ul>
+        </article>
+
+        <article class="role" id="role-3">
+          <div class="rhead">
+            <div>
+              <h2 class="rfunc">Start-up · Technology</h2>
+              <div class="remployer">Co-founder</div>
+            </div>
+            <div class="rcity">Paris</div>
+            <div class="rdates">Mar 2024 – Oct 2026</div>
+          </div>
+          <h3>What I took from it</h3>
+          <ul class="took">
+            <li>Technical knowledge and how to build a product: coding, IT infrastructure</li>
+            <li>How to disrupt a market</li>
+            <li>Dealing with uncertainty and human behaviour</li>
+          </ul>
+        </article>
+
+        <article class="role" id="role-4">
+          <div class="rhead">
+            <div>
+              <h2 class="rfunc">Investment Banking (M&amp;A)&nbsp;· Generalist</h2>
+              <div class="remployer">M&amp;A Analyst (internship)</div>
+            </div>
+            <div class="rcity">Paris</div>
+            <div class="rdates">6 months<span class="sep">·</span>Mar 2023 – Sep 2023</div>
+          </div>
+          <h3>What I took from it</h3>
+          <ul class="took">
+            <li>Attention to detail, and the discipline of long hours</li>
+            <li>The full picture of a deal process</li>
+            <li>Critical thinking about how to value a company</li>
+          </ul>
+        </article>
+
+        <article class="role" id="role-5">
+          <div class="rhead">
+            <div>
+              <h2 class="rfunc">Private Equity · Generalist</h2>
+              <div class="remployer">Private Equity Analyst (internship)</div>
+            </div>
+            <div class="rcity">Lyon</div>
+            <div class="rdates">6 months<span class="sep">·</span>Sep 2022 – Feb 2023</div>
+          </div>
+          <h3>What I took from it</h3>
+          <ul class="took">
+            <li>How to identify good companies</li>
+            <li>How to increase return on investment through financial engineering</li>
+            <li>Investor expectations, and the risk of illiquidity in private equity</li>
+          </ul>
+        </article>
+
+        <article class="role" id="role-6">
+          <div class="rhead">
+            <div>
+              <h2 class="rfunc">Leveraged Finance · Generalist</h2>
+              <div class="remployer">Corporate &amp; Leveraged Finance Analyst</div>
+            </div>
+            <div class="rcity">Marseille</div>
+            <div class="rdates">1 year<span class="sep">·</span>Sep 2021 – Aug 2022</div>
+          </div>
+          <h3>What I took from it</h3>
+          <ul class="took">
+            <li>How to read financial statements</li>
+            <li>How to assess the creditworthiness of a company</li>
+            <li>How to see the right capital structure for a company</li>
+          </ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 03 CAMPAIGN ================= -->
+  <section class="view" id="campaign" aria-labelledby="t-campaign">
+    <div class="vhead">
+      <div class="vnum">The Campaign</div>
+      <h1 class="vtitle" id="t-campaign">INFINITT Healthcare</h1>
+    </div>
+
+    <p class="campaign-intro">The campaign I am currently working on with HeyHolder. It is still ongoing, so the work below is in progress.</p>
+
+    <dl class="facts">
+      <div><dt>Company</dt><dd>INFINITT Healthcare<span class="ticker">Ticker 071200</span></dd></div>
+      <div><dt>Listing</dt><dd>KOSDAQ</dd></div>
+      <div><dt>Sector</dt><dd>Medical imaging software</dd></div>
+      <div><dt>Role</dt><dd>Activist Research Analyst, Seoul (remote)</dd></div>
+      <div><dt>Campaign with</dt><dd>HeyHolder</dd></div>
+      <div><dt>Period</dt><dd>Jul 2026 – present</dd></div>
+    </dl>
+
+    <section class="viewer" id="viewer" aria-roledescription="slide viewer" aria-label="INFINITT Healthcare shareholder presentation">
+      <div class="viewer-top">
+        <div class="vcap"><strong>Shareholder presentation</strong><span class="vsub">December 2026 · 35 slides</span></div>
+        <div class="controls" id="controls" hidden>
+          <button type="button" class="vbtn" id="prevBtn" aria-label="Previous slide">←</button>
+          <span class="count" aria-live="polite"><span id="slideNum">1</span> / 35</span>
+          <button type="button" class="vbtn" id="nextBtn" aria-label="Next slide">→</button>
+          <a class="vbtn" href="assets/INFINITT_Healthcare_Shareholder_Presentation.pdf" download aria-label="Download PDF"><span class="dl-long">Download PDF</span><span class="dl-short" aria-hidden="true">↓ PDF</span></a>
+          <button type="button" class="vbtn" id="fsBtn" hidden>Full screen</button>
+        </div>
+      </div>
+      <div class="stage" id="stage">
+        <img id="slideImg" src="assets/deck/slide-01.jpg" width="1600" height="900" alt="INFINITT Healthcare shareholder presentation, slide 1 of 35">
+      </div>
+      <noscript>
+        <div class="allslides">
+          <img src="assets/deck/slide-01.jpg" width="1600" height="900" loading="lazy" alt="INFINITT Healthcare shareholder presentation, slide 1 of 35">
+          <img src="assets/deck/slide-02.jpg" width="1600" height="900" loading="lazy" alt="INFINITT Healthcare shareholder presentation, slide 2 of 35">
+          <img src="assets/deck/slide-03.jpg" width="1600" height="900" loading="lazy" alt="INFINITT Healthcare shareholder presentation, slide 3 of 35">
+          <img src="assets/deck/slide-04.jpg" width="1600" height="900" loading="lazy" alt="INFINITT Healthcare shareholder presentation, slide 4 of 35">
+          <img src="assets/deck/slide-05.jpg" width="1600" height="900" loading="lazy" alt="INFINITT Healthcare shareholder presentation, slide 5 of 35">
+          <img src="assets/deck/slide-06.jpg" width="1600" height="900" loading="lazy" alt="INFINITT Healthcare shareholder presentation, slide 6 of 35">
+          <img src="assets/deck/slide-07.jpg" width="1600" height="900" loading="lazy" alt="INFINITT Healthcare shareholder presentation, slide 7 of 35">
+          <img src="assets/deck/slide-08.jpg" width="1600" height="900" loading="lazy" alt="INFINITT Healthcare shareholder presentation, slide 8 of 35">
+          <img src="assets/deck/slide-09.jpg" width="1600" height="900" loading="lazy" alt="INFINITT Healthcare shareholder presentation, slide 9 of 35">
+          <img src="assets/deck/slide-10.jpg" width="1600" height="900" loading="lazy" alt="INFINITT Healthcare shareholder presentation, slide 10 of 35">
+          <img src="assets/deck/slide-11.jpg" width="1600" height="900" loading="lazy" alt="INFINITT Healthcare shareholder presentation, slide 11 of 35">
+          <img src="assets/deck/slide-12.jpg" width="1600" height="900" loading="lazy" alt="INFINITT Healthcare shareholder presentation, slide 12 of 35">
+          <img src="assets/deck/slide-13.jpg" width="1600" height="900" loading="lazy" alt="INFINITT Healthcare shareholder presentation, slide 13 of 35">
+          <img src="assets/deck/slide-14.jpg" width="1600" height="900" loading="lazy" alt="INFINITT Healthcare shareholder presentation, slide 14 of 35">
+          <img src="assets/deck/slide-15.jpg" width="1600" height="900" loading="lazy" alt="INFINITT Healthcare shareholder presentation, slide 15 of 35">
+          <img src="assets/deck/slide-16.jpg" width="1600" height="900" loading="lazy" alt="INFINITT Healthcare shareholder presentation, slide 16 of 35">
+          <img src="assets/deck/slide-17.jpg" width="1600" height="900" loading="lazy" alt="INFINITT Healthcare shareholder presentation, slide 17 of 35">
+          <img src="assets/deck/slide-18.jpg" width="1600" height="900" loading="lazy" alt="INFINITT Healthcare shareholder presentation, slide 18 of 35">
+          <img src="assets/deck/slide-19.jpg" width="1600" height="900" loading="lazy" alt="INFINITT Healthcare shareholder presentation, slide 19 of 35">
+          <img src="assets/deck/slide-20.jpg" width="1600" height="900" loading="lazy" alt="INFINITT Healthcare shareholder presentation, slide 20 of 35">
+          <img src="assets/deck/slide-21.jpg" width="1600" height="900" loading="lazy" alt="INFINITT Healthcare shareholder presentation, slide 21 of 35">
+          <img src="assets/deck/slide-22.jpg" width="1600" height="900" loading="lazy" alt="INFINITT Healthcare shareholder presentation, slide 22 of 35">
+          <img src="assets/deck/slide-23.jpg" width="1600" height="900" loading="lazy" alt="INFINITT Healthcare shareholder presentation, slide 23 of 35">
+          <img src="assets/deck/slide-24.jpg" width="1600" height="900" loading="lazy" alt="INFINITT Healthcare shareholder presentation, slide 24 of 35">
+          <img src="assets/deck/slide-25.jpg" width="1600" height="900" loading="lazy" alt="INFINITT Healthcare shareholder presentation, slide 25 of 35">
+          <img src="assets/deck/slide-26.jpg" width="1600" height="900" loading="lazy" alt="INFINITT Healthcare shareholder presentation, slide 26 of 35">
+          <img src="assets/deck/slide-27.jpg" width="1600" height="900" loading="lazy" alt="INFINITT Healthcare shareholder presentation, slide 27 of 35">
+          <img src="assets/deck/slide-28.jpg" width="1600" height="900" loading="lazy" alt="INFINITT Healthcare shareholder presentation, slide 28 of 35">
+          <img src="assets/deck/slide-29.jpg" width="1600" height="900" loading="lazy" alt="INFINITT Healthcare shareholder presentation, slide 29 of 35">
+          <img src="assets/deck/slide-30.jpg" width="1600" height="900" loading="lazy" alt="INFINITT Healthcare shareholder presentation, slide 30 of 35">
+          <img src="assets/deck/slide-31.jpg" width="1600" height="900" loading="lazy" alt="INFINITT Healthcare shareholder presentation, slide 31 of 35">
+          <img src="assets/deck/slide-32.jpg" width="1600" height="900" loading="lazy" alt="INFINITT Healthcare shareholder presentation, slide 32 of 35">
+          <img src="assets/deck/slide-33.jpg" width="1600" height="900" loading="lazy" alt="INFINITT Healthcare shareholder presentation, slide 33 of 35">
+          <img src="assets/deck/slide-34.jpg" width="1600" height="900" loading="lazy" alt="INFINITT Healthcare shareholder presentation, slide 34 of 35">
+          <img src="assets/deck/slide-35.jpg" width="1600" height="900" loading="lazy" alt="INFINITT Healthcare shareholder presentation, slide 35 of 35">
+        </div>
+      </noscript>
+    </section>
+
+    <aside class="why">
+      <h3>Why I do this</h3>
+      <ol>
+        <li>Because it is genuinely interesting work.</li>
+        <li>Because it rewards critical thinking.</li>
+        <li>Because there is a real opportunity in the Korean and Japanese markets.</li>
+      </ol>
+    </aside>
+  </section>
+
+  <!-- ================= 04 WHAT'S NEXT ================= -->
+  <section class="view" id="next" aria-labelledby="t-next">
+    <div class="vhead">
+      <div class="vnum">My career aspirations</div>
+      <h1 class="sr-only" id="t-next">My career aspirations</h1>
+    </div>
+
+    <ol class="plan">
+      <li>
+        <div>
+          <p class="pt">Benefit from mentorship.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <p class="pt">NTU Master of Computing in Applied AI (MCAAI)</p>
+          <p class="pmeta">Part-time · August 2027 intake</p>
+          <img class="plan-logo" src="assets/ntu-logo.png" alt="Nanyang Technological University, Singapore" width="153" height="56">
+          <p class="pp"><b>Purpose</b>Optimise my own workflow, build personalised tools for investment research and market knowledge, and understand how AI adoption will work inside a company.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <p class="pt">Build something that challenges the status quo.</p>
+          <p class="pp"><b>Purpose</b>Question how things are done, and leverage technology to do them better.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <p class="pt">Become an investor.</p>
+          <p class="pp"><b>Purpose</b>Back founders who are building something new, and help them grow.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ================= 05 DOWNLOADS ================= -->
+  <section class="view" id="downloads" aria-labelledby="t-downloads">
+    <div class="vhead">
+      <div class="vnum">Downloads</div>
+      <h1 class="vtitle" id="t-downloads">Investor relations</h1>
+    </div>
+
+    <table class="dl">
+      <thead>
+        <tr><th>Document</th><th>Type</th><th>Size</th><th></th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="t">Resume</div></td>
+          <td class="k">PDF</td>
+          <td class="k">145 KB</td>
+          <td><a class="btn" href="assets/Siwar_Grich_Resume.pdf" download>Download</a></td>
+        </tr>
+        <tr>
+          <td><div class="t">Letters of recommendation</div></td>
+          <td class="k">PDF</td>
+          <td class="k">1.0 MB</td>
+          <td><a class="btn" href="assets/Siwar_Grich_Letters_of_recommendation.pdf" download>Download</a></td>
+        </tr>
+        <tr>
+          <td><div class="t">INFINITT Healthcare shareholder presentation</div></td>
+          <td class="k">PDF</td>
+          <td class="k">1.2 MB</td>
+          <td><a class="btn" href="assets/INFINITT_Healthcare_Shareholder_Presentation.pdf" download>Download</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</main>
+
+<!-- ================= Persistent footer ================= -->
+<footer>
+  <div class="wrap">
+    <span class="email"><span class="ci">Email: <a href="mailto:siwar.grich@outlook.com">siwar.grich@outlook.com</a></span><span class="fsep" aria-hidden="true">·</span><span class="ci">Phone: <a href="tel:+6587126849">+65 8712 6849</a></span></span>
+    <span class="disclaimer">Nothing on this site is investment advice or a solicitation.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var VIEWS = ["home", "background", "campaign", "next", "downloads"];
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".mainnav a"));
+  var roleLinks = Array.prototype.slice.call(document.querySelectorAll(".rolenav a"));
+  var currentRole = "1";
+
+  // ---------- Which view and role does the address point to? ----------
+  var currentView = null;
+
+  // Height of the menu bar + footer, so Home can centre itself in what is left of the screen
+  function measureChrome() {
+    var top = document.querySelector(".topbar");
+    var foot = document.querySelector("footer");
+    var h = (top ? top.offsetHeight : 0) + (foot ? foot.offsetHeight : 0);
+    document.documentElement.style.setProperty("--chrome", h + "px");
+  }
+  measureChrome();
+  window.addEventListener("resize", measureChrome);
+
+  function route() {
+    var hash = location.hash.replace("#", "") || "home";
+    var view = hash;
+    var role = null;
+
+    if (hash.indexOf("role-") === 0) {
+      view = "background";
+      role = hash.replace("role-", "");
+    }
+    if (VIEWS.indexOf(view) === -1) view = "home";
+
+    var sameView = view === currentView;
+    showView(view);
+    if (view === "background") showRole(role || currentRole);
+
+    var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (role && window.innerWidth <= 820) {
+      // on a phone the role sits under its menu: glide down to it
+      var el = document.getElementById("role-" + currentRole);
+      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 64, behavior: (sameView && !calm) ? "smooth" : "auto" });
+    } else if (!sameView) {
+      window.scrollTo(0, 0);
+    }
+    currentView = view;
+  }
+
+  function showView(view) {
+    VIEWS.forEach(function (v) {
+      var section = document.getElementById(v);
+      var on = v === view;
+      section.classList.toggle("active", on);
+      section.hidden = !on;
+    });
+    navLinks.forEach(function (a) {
+      if (a.dataset.view === view) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    var titles = { home: "Siwar GRICH", background: "Background", campaign: "The Campaign", next: "My career aspirations", downloads: "Downloads" };
+    document.title = view === "home" ? "Siwar GRICH" : titles[view] + " · Siwar GRICH";
+  }
+
+  function showRole(n) {
+    if (!document.getElementById("role-" + n)) n = "1";
+    currentRole = n;
+    document.querySelectorAll(".role").forEach(function (r) {
+      r.classList.toggle("active", r.id === "role-" + n);
+    });
+    roleLinks.forEach(function (a) {
+      if (a.dataset.role === n) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+  }
+
+  // ---------- Keyboard: arrow keys move along a menu ----------
+  function arrowKeys(links, horizontal) {
+    links.forEach(function (a, i) {
+      a.addEventListener("keydown", function (e) {
+        var next = horizontal ? "ArrowRight" : "ArrowDown";
+        var prev = horizontal ? "ArrowLeft" : "ArrowUp";
+        var j = null;
+        if (e.key === next || (horizontal && e.key === "ArrowDown")) j = (i + 1) % links.length;
+        if (e.key === prev || (horizontal && e.key === "ArrowUp")) j = (i - 1 + links.length) % links.length;
+        if (e.key === "Home") j = 0;
+        if (e.key === "End") j = links.length - 1;
+        if (j === null) return;
+        e.preventDefault();
+        // change the address without moving the keyboard focus away from the menu
+        history.pushState(null, "", links[j].getAttribute("href"));
+        route();
+        links[j].focus();
+      });
+    });
+  }
+  arrowKeys(navLinks, true);
+  arrowKeys(roleLinks, false);
+
+  // ---------- Month helpers for the timeline ----------
+  function monthIndex(ym) {
+    var p = ym.split("-");
+    return Number(p[0]) * 12 + Number(p[1]) - 1;
+  }
+  var now = new Date();
+  var nowIndex = now.getFullYear() * 12 + now.getMonth();
+
+  // ---------- Thin timeline bars in the role menu ----------
+  var scaleStart = monthIndex("2021-01");
+  var scaleEnd = monthIndex("2027-12");
+  var span = scaleEnd - scaleStart + 1;
+  document.querySelectorAll(".track[data-start]").forEach(function (t) {
+    var s = monthIndex(t.dataset.start);
+    var open = t.dataset.end === "present";
+    var e = open ? nowIndex : monthIndex(t.dataset.end);
+    var bar = document.createElement("span");
+    bar.style.left = ((s - scaleStart) / span * 100) + "%";
+    bar.style.width = ((e - s + 1) / span * 100) + "%";
+    if (open) bar.className = "open";
+    t.appendChild(bar);
+  });
+
+  // ---------- Slide viewer ----------
+  var TOTAL = 35;
+  var slide = 1;
+  var img = document.getElementById("slideImg");
+  var prevBtn = document.getElementById("prevBtn");
+  var nextBtn = document.getElementById("nextBtn");
+  var numEl = document.getElementById("slideNum");
+  var viewer = document.getElementById("viewer");
+  var fsBtn = document.getElementById("fsBtn");
+
+  // Sharp screens (Retina) and full screen get the 2560-pixel slides; others the 1600-pixel ones.
+  function wantHD() {
+    var w = document.fullscreenElement ? Math.max(screen.width, innerWidth) : Math.min(innerWidth, 1000);
+    return w * (window.devicePixelRatio || 1) > 1700;
+  }
+  var hd = wantHD();
+  function src(n) { return "assets/deck/slide-" + (n < 10 ? "0" + n : n) + (hd ? "-hd" : "") + ".jpg"; }
+
+  function preload(n) {
+    if (n >= 1 && n <= TOTAL) { var p = new Image(); p.src = src(n); }
+  }
+
+  function goTo(n) {
+    slide = Math.max(1, Math.min(TOTAL, n));
+    img.src = src(slide);
+    img.alt = "INFINITT Healthcare shareholder presentation, slide " + slide + " of " + TOTAL;
+    numEl.textContent = slide;
+    prevBtn.disabled = slide === 1;
+    nextBtn.disabled = slide === TOTAL;
+    preload(slide + 1);
+    preload(slide - 1);
+  }
+
+  document.getElementById("controls").hidden = false;
+  // a click on the left third goes back, anywhere else goes forward
+  document.getElementById("stage").addEventListener("click", function (e) {
+    var box = this.getBoundingClientRect();
+    goTo(slide + (e.clientX - box.left < box.width / 3 ? -1 : 1));
+  });
+  prevBtn.addEventListener("click", function () { goTo(slide - 1); });
+  nextBtn.addEventListener("click", function () { goTo(slide + 1); });
+
+  // arrow keys turn the slides while the Campaign view is open
+  // (unless the keyboard is on a menu, where arrows move between menu items)
+  document.addEventListener("keydown", function (e) {
+    if (!document.getElementById("campaign").classList.contains("active")) return;
+    if (e.target.closest && e.target.closest(".mainnav, .rolenav, input, textarea")) return;
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); goTo(slide + 1); }
+    if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); goTo(slide - 1); }
+  });
+
+  // swipe on phones and tablets
+  var startX = null;
+  var stage = document.getElementById("stage");
+  stage.addEventListener("touchstart", function (e) { startX = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener("touchend", function (e) {
+    if (startX === null) return;
+    var dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 40) goTo(slide + (dx < 0 ? 1 : -1));
+    startX = null;
+  });
+
+  // full screen, where the browser supports it
+  if (viewer.requestFullscreen) {
+    fsBtn.hidden = false;
+    fsBtn.addEventListener("click", function () {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else viewer.requestFullscreen();
+    });
+    document.addEventListener("fullscreenchange", function () {
+      fsBtn.textContent = document.fullscreenElement ? "Exit full screen" : "Full screen";
+      if (wantHD() !== hd) { hd = wantHD(); goTo(slide); }
+    });
+  }
+  window.addEventListener("resize", function () {
+    if (wantHD() !== hd) { hd = wantHD(); goTo(slide); }
+  });
+
+  goTo(1);
+
+  // In-site links (menu, role list, buttons): change the address ourselves, so the browser
+  // never jumps to the #anchor; route() then shows the section from its top.
+  document.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var id = a.getAttribute("href").slice(1);
+    if (VIEWS.indexOf(id) === -1 && !/^role-\d+$/.test(id)) return;
+    e.preventDefault();
+    if (location.hash !== "#" + id) history.pushState(null, "", "#" + id);
+    route();
+  });
+
+  window.addEventListener("hashchange", route);
+  window.addEventListener("popstate", route);
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  route();
+  // the browser jumps to #anchors after loading: put the view back at its top
+  // after the first load, start at the top of the section (the browser may have jumped to the #anchor)
+  window.addEventListener("load", function () { setTimeout(function () { currentView = null; route(); }, 0); });
+})();
+</script>
+</body>
+</html>
